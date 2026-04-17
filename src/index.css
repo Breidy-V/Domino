@@ -1,0 +1,34 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: 20;
+  min-height: "100vh";
+}
+
+#mesa {
+  background:#0b5;
+  background-image: url("src/assets/images/mesaEscudo.svg.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+
+  border: 20px solid transparent;
+  border-image: url("/src/assets/images/bordeTextura.png") 30 round;
+  border-radius: 20px;
+
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.4),
+    0 5px 15px rgba(0, 0, 0, 0.3);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 50px;
+
+  min-height: 600px;
+  min-width: 500px;
+}
