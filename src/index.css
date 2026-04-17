@@ -26,9 +26,10 @@ body {
 
   display: flex;
   justify-content: center;
+  align-self:center;
   align-items: center;
   margin: 0 50px;
-
-  min-height: 600px;
-  min-width: 500px;
+  
+  min-height: 500px;
+  min-width: 900px;
 }

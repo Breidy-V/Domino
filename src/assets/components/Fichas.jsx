@@ -1,32 +1,54 @@
-export default function Ficha({ ficha, onClick }) {
-      return (
-        <div
-          onClick={onClick}
-          style={{
-            display: "flex",
-            border: "2px solid black",
-            borderRadius: 10,
-            margin: 5,
-            cursor: "pointer",
-            background: "white",
-            overflow: "hidden",
-            boxShadow: "2px 2px 6px rgba(0,0,0,0.3)",
-            maxWidth:"125px"
-          }}
-        >
-          {/* lado izquierdo */}
-          <div style={{ borderRight: "3px solid black", padding: "4px" }}>
-            <Cara valor={ficha.left} />
-          </div>
+import { useState } from "react";
 
-          {/* lado derecho */}
-          <div style={{ padding: "4px" }}>
-            <Cara valor={ficha.right} />
-          </div>
-        </div>
-      );
+export default function Ficha({ ficha, onClick, enMesa }) {
+  const esDoble = ficha.left === ficha.right;
+
+  const esVertical = !enMesa || esDoble;
+
+  const fichaHorizontal = {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: "5px",
+    border: "3px solid black",
+    width: "90px",
+    height: "45px",
+    borderRadius: 10,
+    padding: "4px",
+    background: "white",
+  };
+
+  const fichaVertical = {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    border: "3px solid black",
+    width: "45px",
+    height: "90px",
+    borderRadius: 10,
+    padding: "4px",
+    background: "white",
+  };
+
+  return (
+    <div onClick={onClick} style={esVertical ? fichaVertical : fichaHorizontal}>
+      <div
+        style={{
+          borderRight: !esVertical ? "3px solid black" : "none",
+          borderBottom: esVertical ? "3px solid black" : "none",
+        }}
+      >
+        <Cara valor={ficha.left} />
+      </div>
+
+      <div>
+        <Cara valor={ficha.right} />
+      </div>
+    </div>
+  );
 }
-
 function Cara({ valor }) {
   const patrones = {
     0: [],
@@ -49,8 +71,8 @@ function Cara({ valor }) {
       style={{
         display: "grid",
         gridTemplateColumns: "repeat(3, 1fr)",
-        width: 50,
-        height: 50,
+        width: 40,
+        height: 40,
         justifyItems: "center",
         alignItems: "center",
       }}

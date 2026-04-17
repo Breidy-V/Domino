@@ -73,6 +73,30 @@ export default function App() {
 
     return false;
   }
+
+  //Maquina
+  function jugarIA(jugador, mesa, pozo) {
+    const jugables = jugador.filter((f) => puedeJugar(f, mesa));
+
+    if (jugables.length > 0) {
+      // prioriza dobles
+      const dobles = jugables.filter((f) => f.left === f.right);
+      if (dobles.length > 0) {
+        return { accion: "jugar", ficha: dobles[0] };
+      }
+
+      // si no, la de mayor valor
+      const mejor = jugables.sort(
+        (a, b) => b.left + b.right - (a.left + a.right),
+      )[0];
+
+      return { accion: "jugar", ficha: mejor };
+    }
+
+    if (pozo.length > 0) return { accion: "robar" };
+
+    return { accion: "pasar" };
+  }
   useEffect(() => {
     const fichas = mezclar(generarFichas());
     const { jugador1, jugador2, pozo } = repartir(fichas);
@@ -81,6 +105,24 @@ export default function App() {
     setJugador2(jugador2);
     setPozo(pozo);
   }, []);
+
+  useEffect(() => {
+    if (turno === 2 && !mensaje) {
+      const timeout = setTimeout(() => {
+        const decision = jugarIA(jugador2, mesa, pozo);
+
+        if (decision.accion === "jugar") {
+          jugarFicha(decision.ficha);
+        } else if (decision.accion === "robar") {
+          robar();
+        } else {
+          setTurno(1); // pasa turno
+        }
+      }, 800); // delay para que se vea natural
+
+      return () => clearTimeout(timeout);
+    }
+  }, [turno, jugador2, mesa, pozo, mensaje]);
 
   function jugarFicha(ficha) {
     if (mensaje) return;
@@ -136,35 +178,88 @@ export default function App() {
 
   return (
     <main>
-      <h1> Dominó </h1>
+      <section style={{ display: "flex", justifyContent:"space-between"}}>
+        <section id="mesa">
+          {mesa.map((f) => (
+            <Ficha key={f.id} ficha={f} enMesa={true} />
+          ))}
+        </section>
 
-      <h2>Mesa</h2>
-      <section id="mesa">
-
-        {mesa.map((f) => (
-          <Ficha key={f.id} ficha={f} />
-        ))}
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            flexDirection: "column",
+            alignItems: "flex-end",
+          }}
+        >
+          {pozo.map((_, i) => (
+            <div
+              key={i}
+              style={{
+                width: 75,
+                height: 45,
+                background: "#fff",
+                borderRadius: 5,
+                border: "3px solid black",
+                margin: 1,
+              }}
+            />
+          ))}
+          <button style={{ borderRadius: "10px" }} onClick={robar}>
+            Cargar Ficha ({pozo.length})
+          </button>
+        </div>
       </section>
 
       <h2>Turno: Jugador {turno}</h2>
+      <section style={{ display: "flex", justifyContent: "space-between" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "5px",
+            margin: "5px",
+          }}
+        >
+          <h2>Jugador 1</h2>
 
+          {jugador1.map((f) => (
+            <Ficha
+              key={f.id}
+              ficha={f}
+              enMesa={false}
+              onClick={() => turno === 1 && jugarFicha(f)}
+            />
+          ))}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "5px",
+            margin: "5px",
+          }}
+        >
+          <h2>Jugador 2 (IA)</h2>
+
+          {jugador2.map((_, i) => (
+            <div
+              key={i}
+              style={{
+                width: 54,
+                height: 95,
+                background: "#fff",
+                borderRadius: 10,
+                border: "3px solid black",
+                margin: 1,
+              }}
+            />
+          ))}
+        </div>
+      </section>
       {mensaje && <h2>{mensaje}</h2>}
-
-      <button style={{ padding: "15px", borderRadius: "10px" }} onClick={robar}>
-        Cargar Ficha ({pozo.length})
-      </button>
-
-      <h2>Jugador 1</h2>
-      <div style={{ display: "flex", flexWrap: "wrap" }}>
-        {jugador1.map((f) => (
-          <Ficha
-            key={f.id}
-            ficha={f}
-            onClick={() => turno === 1 && jugarFicha(f)}
-          />
-        ))}
-      </div>
-
     </main>
   );
 }
