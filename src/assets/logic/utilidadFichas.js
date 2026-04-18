@@ -3,8 +3,7 @@ export function mezclar(array) {
   return [...array].sort(() => Math.random() - 0.5);
 }
 
-
-// 👥 Repartir
+// Repartir
 export function repartir(fichas) {
   return {
     jugador1: fichas.slice(0, 7),

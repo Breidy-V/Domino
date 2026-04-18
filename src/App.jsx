@@ -119,7 +119,7 @@ export default function App() {
         } else {
           setTurno(1); // pasa turno
         }
-      }, 800); // delay para que se vea natural
+      }, 1500); // delay para que se vea natural
 
       return () => clearTimeout(timeout);
     }
