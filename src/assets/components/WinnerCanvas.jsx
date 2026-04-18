@@ -2,19 +2,19 @@ import { useEffect, useRef } from "react";
 
 export default function WinnerCanvas({ mensaje }) {
   const canvasRef = useRef(null);
-
+ //  espera mensaje ganador
   useEffect(() => {
     if (!mensaje) return;
-
+// ajusta el tamaño de la pantalla
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
 
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-
+// crear particulas
     let particles = [];
 
-    // 🎉 crear confeti
+    // crear confeti
     for (let i = 0; i < 120; i++) {
       particles.push({
         x: Math.random() * canvas.width,
@@ -24,7 +24,7 @@ export default function WinnerCanvas({ mensaje }) {
         color: `hsl(${Math.random() * 360}, 100%, 50%)`,
       });
     }
-
+// Animacion del texto
     let scale = 0;
 
     function draw() {
@@ -67,7 +67,7 @@ export default function WinnerCanvas({ mensaje }) {
 
     draw();
   }, [mensaje]);
-
+  // render del mensaje
   if (!mensaje) return null;
 
   return (
