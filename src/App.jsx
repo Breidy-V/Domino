@@ -7,6 +7,7 @@ import {
 } from "./assets/logic/utilidadFichas";
 import Ficha from "./assets/components/Fichas";
 import "./app.css";
+import WinnerCanvas from "./assets/components/WinnerCanvas";
 
 export default function App() {
   const [jugador1, setJugador1] = useState([]);
@@ -178,7 +179,11 @@ export default function App() {
 
   return (
     <main>
-      <section style={{ display: "flex", justifyContent:"space-between"}}>
+        {mensaje && <h1>{mensaje}</h1>}
+
+      <section style={{ display: "flex", justifyContent: "space-between" }}>
+
+        <h2>Turno: Jugador {turno}</h2>
         <section id="mesa">
           {mesa.map((f) => (
             <Ficha key={f.id} ficha={f} enMesa={true} />
@@ -206,60 +211,59 @@ export default function App() {
               }}
             />
           ))}
-          <button style={{ borderRadius: "10px" }} onClick={robar}>
+          <button
+            style={{ borderRadius: "10px", padding: "10px" }}
+            onClick={robar}
+          >
             Cargar Ficha ({pozo.length})
           </button>
         </div>
       </section>
 
-      <h2>Turno: Jugador {turno}</h2>
       <section style={{ display: "flex", justifyContent: "space-between" }}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "5px",
-            margin: "5px",
-          }}
-        >
+        <div className="jugador1">
           <h2>Jugador 1</h2>
-
-          {jugador1.map((f) => (
-            <Ficha
-              key={f.id}
-              ficha={f}
-              enMesa={false}
-              onClick={() => turno === 1 && jugarFicha(f)}
-            />
-          ))}
+          <div style={{ display: "flex", flexDirection: "row", gap: 4 }}>
+            {jugador1.map((f) => (
+              <Ficha
+                key={f.id}
+                ficha={f}
+                enMesa={false}
+                onClick={() => turno === 1 && jugarFicha(f)}
+              />
+            ))}
+          </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "5px",
-            margin: "5px",
-          }}
-        >
+        <div className="jugador2">
           <h2>Jugador 2 (IA)</h2>
 
-          {jugador2.map((_, i) => (
-            <div
-              key={i}
-              style={{
-                width: 54,
-                height: 95,
-                background: "#fff",
-                borderRadius: 10,
-                border: "3px solid black",
-                margin: 1,
-              }}
-            />
-          ))}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              gap: "3px",
+              justifyContent: "flex-end",
+              paddingBottom: "5px",
+            }}
+          >
+            {jugador2.map((_, i) => (
+              <div
+                key={i}
+                style={{
+                  width: 54,
+                  height: 95,
+                  background: "#fff",
+                  borderRadius: 10,
+                  border: "3px solid black",
+                  margin: 1,
+                }}
+              />
+            ))}
+          </div>
         </div>
       </section>
-      {mensaje && <h2>{mensaje}</h2>}
+      <WinnerCanvas mensaje={mensaje} />
     </main>
   );
 }
